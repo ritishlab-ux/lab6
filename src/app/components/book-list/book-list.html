@@ -1,0 +1,24 @@
+<div style="padding: 20px;">
+  <header style="background: #eee; padding: 10px; display: flex; justify-content: space-between;">
+    <h2>📚 Library Catalog</h2>
+    <div>
+      <span>Logged in as: <b>{{ service.userRole() }}</b></span>
+      <button (click)="service.userRole.set('Admin')">Admin View</button>
+      <button (click)="service.userRole.set('Student')">Student View</button>
+    </div>
+  </header>
+
+  <input [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)" 
+         placeholder="Search books..." style="width: 100%; padding: 10px; margin: 10px 0;">
+
+  <div *ngFor="let book of filteredBooks()" style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+    <h3>{{ book.title }}</h3>
+    <p>Author: {{ book.author }} | Status: {{ book.status }}</p>
+    
+    <button *ngIf="service.userRole() === 'Student'" (click)="toggleStatus(book)">
+      {{ book.status === 'Available' ? 'Issue' : 'Return' }}
+    </button>
+    
+    <button *ngIf="service.userRole() === 'Admin'" style="color: red;">Delete (Admin)</button>
+  </div>
+</div>
